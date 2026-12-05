@@ -21,6 +21,14 @@ Copy the folders into your skills:
 cp -r india-day-trader-skill/india-* ~/.claude/skills/
 ```
 
+On Windows, run this in PowerShell from the repository root:
+
+```powershell
+$skillsDir = Join-Path $HOME '.claude/skills'
+New-Item -ItemType Directory -Path $skillsDir -Force | Out-Null
+Copy-Item -Path './india-*' -Destination $skillsDir -Recurse -Force
+```
+
 Or project-local: copy them into your repo's `.claude/skills/`. Or as a plugin
 from a local clone: `/plugin marketplace add ./india-day-trader-skill`, then
 `/plugin install india-day-trader-skill@india-day-trader-skill`.
