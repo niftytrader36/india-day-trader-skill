@@ -290,7 +290,9 @@ class IndiaChecks(unittest.TestCase):
         self.assertEqual((r["entry_ref"], r["price_source"]), (1233.8, "broker"))
         self.assertIn("RELIANCE last 1233.84 (broker, live) is above the plan's entry 1227.80", " ".join(r["info"]))
         self.assertIn("entry 1233.80 (the latest price, broker, live)", " ".join(r["info"]))
-        lower = check.check([rel()], cfg(), now=at(NOW), broker_ltp=check.load_broker_ltp(json.load(open(KITE_LTP))),
+        with open(KITE_LTP, encoding="utf-8") as fh:
+            broker_ltp = check.load_broker_ltp(json.load(fh))
+        lower = check.check([rel()], cfg(), now=at(NOW), broker_ltp=broker_ltp,
                             fo=FO)
         self.assertEqual(verdicts(lower), ["PASS"])
         self.assertIn("RELIANCE last 1190.00 (broker, live) is not above", " ".join(lower["results"][0]["info"]))
