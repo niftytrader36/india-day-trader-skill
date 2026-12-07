@@ -91,7 +91,8 @@ class TicketShape(unittest.TestCase):
             self.assertLessEqual(set(args), PLACE_ORDER_PARAMS)
 
     def test_cnc_exit_is_one_two_leg_gtt(self):
-        plan = json.load(open(PLAN_PATH))
+        with open(PLAN_PATH, encoding="utf-8") as fh:
+            plan = json.load(fh)
         plan["product"] = "CNC"
         with open(CFG_PATH) as fh:
             c = json.load(fh)
